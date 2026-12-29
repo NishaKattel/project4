@@ -1,0 +1,97 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Management</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/booking_list.css' %}">
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <div class="page-header">
+
+            <h1>Booking Management</h1>
+
+        </div>
+
+
+        <table class="booking-table">
+
+            <thead>
+
+                <tr>
+                    <th>User</th>
+                    <th>Room</th>
+                    <th>Facilities</th>
+                    <th>Total Price</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for booking in bookings_list %}
+
+                <tr>
+
+                    <td>
+                        {{ booking.user.username }}
+                    </td>
+
+                    <td>
+                        {{ booking.room.get_room_type_display }}
+                    </td>
+
+                    <td>
+                        {% if booking.facilities %}
+                            {{ booking.facilities }}
+                        {% else %}
+                            No facilities
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        Rs. {{ booking.total_price }}
+                    </td>
+
+                    <td>
+                        {{ booking.check_in|date:"M d, Y H:i" }}
+                    </td>
+
+                    <td>
+                        {{ booking.check_out|date:"M d, Y H:i" }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="no-bookings">
+                        No bookings found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

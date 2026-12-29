@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Facility Management</title>
+
+<link rel="stylesheet"
+      href="{% static 'lodge_admin/css/facility_list.css' %}">
+
+
+</head>
+
+<body>
+
+
+<div id="facility-page">
+
+    <!-- Header -->
+
+    <div class="facility-header">
+
+        <h1 class="facility-title">
+            Facility Management
+        </h1>
+
+        <a
+            href="{% url 'add_facility' %}"
+            class="add-facility-btn"
+            id="add-facility-btn"
+        >
+            + Add Facility
+        </a>
+
+    </div>
+
+
+    <!-- Facility Table -->
+
+    <div
+        class="facility-table-container"
+        id="facility-table-container"
+    >
+
+        <table id="facility-table">
+
+            <thead>
+
+                <tr class="facility-table-header">
+
+                    <th class="facility-name-heading">
+                        Facility Name
+                    </th>
+
+                    <th class="facility-price-heading">
+                        Price
+                    </th>
+
+                    <th class="facility-actions-heading">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for facility in facilities %}
+
+                <tr
+                    class="facility-row"
+                    id="facility-row-{{ facility.id }}"
+                >
+
+                    <td class="facility-name">
+                        {{ facility.name }}
+                    </td>
+
+                    <td class="facility-price">
+                        Rs. {{ facility.price }}
+                    </td>
+
+                    <td class="facility-actions">
+
+                        <a
+                            href="{% url 'edit_facility' facility.id %}"
+                            class="edit-facility-btn"
+                            id="edit-facility-{{ facility.id }}"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url 'delete_facility' facility.id %}"
+                            class="delete-facility-btn"
+                            id="delete-facility-{{ facility.id }}"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr class="no-facilities-row">
+
+                    <td
+                        colspan="3"
+                        class="no-facilities"
+                        id="no-facilities"
+                    >
+                        No facilities available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

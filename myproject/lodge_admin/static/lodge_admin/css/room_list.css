@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #333;
+}
+
+/* =========================
+   ROOM MANAGEMENT
+========================= */
+
+.room-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #222;
+}
+
+.add-room-btn {
+    background: #2d6a4f;
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.add-room-btn:hover {
+    background: #24563f;
+}
+
+/* TABLE */
+
+.room-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.room-table th {
+    background: #2d6a4f;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+.room-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.room-table tr:hover {
+    background: #f8faf9;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: #e9c46a;
+    color: #222;
+}
+
+.edit-btn:hover {
+    background: #d9b653;
+}
+
+.delete-btn {
+    background: #d9534f;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #c43d39;
+}
+
+/* =========================
+   ADD / EDIT FORM
+========================= */
+
+.form-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.room-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.room-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.room-form input:focus {
+    outline: none;
+    border-color: #2d6a4f;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #2d6a4f;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #24563f;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #2d6a4f;
+    text-decoration: none;
+}
+
+/* =========================
+   DELETE PAGE
+========================= */
+
+.delete-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.delete-container h1 {
+    margin-bottom: 20px;
+}
+
+.delete-container p {
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.delete-btn-confirm {
+    border: none;
+    background: #d9534f;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.cancel-btn {
+    text-decoration: none;
+    background: #777;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 6px;
+    margin-left: 8px;
+}
+
+.delete-btn-confirm:hover {
+    background: #c43d39;
+}
+
+.cancel-btn:hover {
+    background: #555;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .room-container {
+        width: 95%;
+    }
+
+    .page-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .room-table {
+        font-size: 13px;
+    }
+
+    .room-table th,
+    .room-table td {
+        padding: 10px 7px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .form-container,
+    .delete-container {
+        width: 92%;
+    }
+}

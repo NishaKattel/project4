@@ -1,0 +1,304 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lodge Stay - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'lodge_admin/css/admin_dashboard.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Lodge Stay</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="menu">
+
+                <!-- Dashboard -->
+                <a href="{% url 'admin_dash
+                board' %}" class="menu-item active">
+                    <span class="icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Rooms -->
+                <a href="{% url 'room_list' %}" class="menu-item">
+                    <span class="icon">▣</span>
+                    <span>Manage Rooms</span>
+                </a>
+
+                <!-- Bookings -->
+   
+ <a href="{% url 'booking_list' %}" class="menu-item">
+                    <span class="icon">▣</span>
+                    <span>Bookings</span>
+                </a>
+
+                <!-- Facilities -->
+                <a href="{% url 'facility_list' %}" class="menu-item">
+                    <span class="icon">♧</span>
+                    <span>Facilities</span>
+                </a>
+
+                <!-- Users -->
+                <a href="{% url 'user_list' %}" class="menu-item">
+                    <span class="icon">♙</span>
+                    <span>Users</span>
+                </a>
+
+               
+            </nav>
+
+
+            <!-- Bottom Sidebar -->
+            <div class="sidebar-bottom">
+
+                <!-- Back to Website -->
+                <a href="{% url 'home' %}" class="menu-item">
+                    <span class="icon">←</span>
+                    <span>Back to Website</span>
+                </a>
+
+                <!-- Logout -->
+                <a href="{% url 'logout' %}" class="menu-item logout">
+                    <span class="icon">⇥</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin</p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">
+                        {{ request.user.username|first|upper }}
+                    </div>
+
+                    <div class="profile-details">
+                        <strong>{{ request.user.username }}</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats">
+
+
+                <!-- Total Rooms -->
+                <div class="stat-card">
+
+                    <div class="stat-icon rooms-icon">
+                        ▣
+                    </div>
+
+                    <div>
+                        <p>Total Rooms</p>
+                        <h2>{{ total_rooms|default:"0" }}</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Available Rooms -->
+                <div class="stat-card">
+
+                    <div class="stat-icon available-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <p>Available Rooms</p>
+                        <h2>{{ available_rooms|default:"0" }}</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total Bookings -->
+                <div class="stat-card">
+
+                    <div class="stat-icon booking-icon">
+                        ▤
+                    </div>
+
+                    <div>
+                        <p>Total Bookings</p>
+                        <h2>{{ total_bookings|default:"0" }}</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Registered Users -->
+                <div class="stat-card">
+
+                    <div class="stat-icon user-icon">
+                        ♙
+                    </div>
+
+                    <div>
+                        <p>Registered Users</p>
+                        <h2>{{ total_users|default:"0" }}</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Management Section -->
+            <section class="management">
+
+                <div class="section-heading">
+
+                    <h2>Management</h2>
+
+                    <p>
+                        Manage your Lodge Stay system
+                    </p>
+
+                </div>
+
+
+                <div class="management-grid">
+
+
+                    <!-- Rooms -->
+                    <a href="{% url 'room_list' %}" class="management-card">
+
+                        <div class="card-icon">
+                            ▣
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>Rooms</h3>
+
+                            <p>
+                                Add, edit, delete and manage
+                                room availability.
+                            </p>
+
+                            <span>
+                                Manage Rooms →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- Bookings -->
+                    <a href="{% url 'booking_list' %}" class="management-card">
+
+                        <div class="card-icon">
+                            ▤
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>Bookings</h3>
+
+                            <p>
+                                View and manage customer
+                                reservations.
+                            </p>
+
+                            <span>
+                                View Bookings →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- Facilities -->
+                    <a href="{% url 'facility_list' %}" class="management-card">
+
+                        <div class="card-icon">
+                            ♧
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>Facilities</h3>
+
+                            <p>
+                                Manage facilities and their
+                                additional prices.
+                            </p>
+
+                            <span>
+                                Manage Facilities →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- Users -->
+                    <a href="{% url 'user_list' %}" class="management-card">
+
+                        <div class="card-icon">
+                            ♙
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>Users</h3>
+
+                            <p>
+                                View and manage registered
+                                Lodge Stay users.
+                            </p>
+
+                            <span>
+                                Manage Users →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

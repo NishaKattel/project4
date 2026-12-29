@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - Lodge Stay</title>
+
+    <link rel="stylesheet" href="{% static 'lodge/css/about.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+            Lodge Stay
+        </div>
+
+        <div class="nav-links">
+
+    <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'about' %}">About Us</a>
+
+        <a href="{% url 'rooms' %}">Rooms</a>
+
+        <a href="{% url 'my_bookings' %}">My Bookings</a>
+
+        <a href="{% url 'profile' %}">Profile</a>
+
+        <a href="{% url 'logout' %}">
+    Logout
+</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Page Header -->
+
+    <section class="page-header">
+
+        <h1>About Lodge Stay</h1>
+
+        <p>Your comfort is our priority.</p>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="about-section">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80"
+                alt="Lodge Stay">
+
+        </div>
+
+
+        <div class="about-content">
+
+            <span>WELCOME TO LODGE STAY</span>
+
+            <h2>A Comfortable Place to Stay</h2>
+
+            <p>
+                Lodge Stay is a welcoming accommodation designed
+                to provide guests with a comfortable and relaxing
+                experience.
+            </p>
+
+            <p>
+                We offer comfortable rooms, essential facilities,
+                and friendly service to make every guest feel
+                welcome during their stay.
+            </p>
+
+            <p>
+                Our online lodge management system makes it easy
+                for guests to explore available rooms, make
+                reservations, and manage their bookings.
+            </p>
+
+            <a href="{% url 'rooms' %}" class="about-btn">
+                Explore Our Rooms
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Mission and Vision -->
+
+    <section class="mission-section">
+
+        <div class="section-title">
+
+            <span>WHAT WE AIM FOR</span>
+
+            <h2>Our Mission and Vision</h2>
+
+        </div>
+
+
+        <div class="mission-container">
+
+            <div class="mission-card">
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To provide guests with comfortable
+                    accommodation, friendly service, and a
+                    convenient booking experience.
+                </p>
+
+            </div>
+
+
+            <div class="mission-card">
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To create a welcoming lodging experience
+                    where guests can enjoy comfort,
+                    convenience, and satisfaction.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+
+    <section class="why-section">
+
+        <div class="section-title">
+
+            <span>OUR COMMITMENT</span>
+
+            <h2>Why Choose Lodge Stay?</h2>
+
+        </div>
+
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <h3>Comfortable Rooms</h3>
+                <p>Clean and comfortable accommodation for guests.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Easy Reservations</h3>
+                <p>A simple online system to manage room bookings.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Friendly Service</h3>
+                <p>A welcoming environment for every guest.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Lodge Stay</h3>
+
+        <p>Comfortable Stay. Memorable Experience.</p>
+
+        <p>© 2026 Lodge Stay. All Rights Reserved.</p>
+
+    </footer>
+
+
+  
+
+</body>
+
+</html>

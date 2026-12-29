@@ -1,0 +1,345 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+
+
+/* =========================
+   Navbar
+========================= */
+
+nav {
+    height: 70px;
+
+    background: #222;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 60px;
+}
+
+
+.logo {
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+.nav-links {
+    display: flex;
+
+    gap: 30px;
+}
+
+
+.nav-links a {
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    padding-bottom: 5px;
+}
+
+
+.nav-links a:hover {
+    color: #ccc;
+}
+
+
+.nav-links .active {
+    font-weight: bold;
+
+    border-bottom: 2px solid white;
+}
+
+
+/* =========================
+   Profile Section
+========================= */
+
+.profile-section {
+    width: 90%;
+    max-width: 900px;
+
+    margin: 50px auto;
+}
+
+
+.profile-section h1 {
+    text-align: center;
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.subtitle {
+    text-align: center;
+
+    color: #777;
+
+    font-size: 15px;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   Profile Card
+========================= */
+
+.profile-card {
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   Profile Header
+========================= */
+
+.profile-header {
+    background: #222;
+
+    color: white;
+
+    padding: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.profile-icon {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #222;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 40px;
+
+    flex-shrink: 0;
+}
+
+
+.profile-header h2 {
+    font-size: 27px;
+
+    margin-bottom: 7px;
+}
+
+
+.profile-header p {
+    color: #ccc;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   Profile Information
+========================= */
+
+.profile-information {
+    padding: 35px;
+}
+
+
+.profile-information h3 {
+    font-size: 20px;
+
+    margin-bottom: 20px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+.profile-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 17px 5px;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+
+.profile-label {
+    color: #777;
+
+    font-size: 15px;
+}
+
+
+.profile-value {
+    font-size: 15px;
+
+    font-weight: bold;
+
+    text-align: right;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+
+.profile-buttons {
+    padding: 0 35px 35px;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 15px;
+}
+
+
+.logout-button {
+    background: #d32f2f;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px 28px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+
+.logout-button:hover {
+    background: #b71c1c;
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 0 20px;
+    }
+
+
+    .nav-links {
+        gap: 12px;
+    }
+
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+
+    .profile-section {
+        width: 92%;
+
+        margin-top: 35px;
+    }
+
+
+    .profile-header {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 30px 20px;
+    }
+
+
+    .profile-information {
+        padding: 25px 20px;
+    }
+
+
+    .profile-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 7px;
+    }
+
+
+    .profile-value {
+        text-align: left;
+    }
+
+
+    .profile-buttons {
+        padding: 0 20px 25px;
+
+        justify-content: center;
+    }
+
+}
+
+.edit-button {
+    background: #222;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px 28px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+
+.edit-button:hover {
+    background: #444;
+}
+
+
+

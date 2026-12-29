@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+
+/* Navbar */
+
+nav {
+    height: 70px;
+
+    padding: 0 60px;
+
+    background: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+}
+
+.nav-links a:hover {
+    color: #777;
+}
+
+
+/* Payment Section */
+
+.payment-section {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.payment-section h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.payment-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+
+/* Booking Summary */
+
+.booking-summary {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.booking-summary h2 {
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#facilityList {
+    margin: 10px 0 15px 20px;
+    color: #666;
+}
+
+#facilityList li {
+    margin-bottom: 6px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 2px solid #333;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* Payment Methods */
+
+.payment-methods {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.payment-methods h2 {
+    margin-bottom: 20px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.payment-option:hover {
+    background: #f7f7f7;
+}
+
+.payment-option input {
+    width: 18px;
+    height: 18px;
+}
+
+.payment-option strong {
+    font-size: 16px;
+}
+
+.payment-option p {
+    margin-top: 5px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* Buttons */
+
+.payment-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.cancel-button,
+.pay-button {
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    text-align: center;
+}
+
+.cancel-button {
+    background: #ddd;
+    color: #333;
+}
+
+.cancel-button:hover {
+    background: #ccc;
+}
+
+.pay-button {
+    background: #333;
+    color: white;
+}
+
+.pay-button:hover {
+    background: #555;
+}
+
+.pay-button:disabled {
+    background: #bbb;
+    cursor: not-allowed;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .payment-section {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .payment-section h1 {
+        font-size: 26px;
+    }
+
+    .payment-buttons {
+        flex-direction: column;
+    }
+
+}

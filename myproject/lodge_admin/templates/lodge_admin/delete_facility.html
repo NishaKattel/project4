@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Facility</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/delete_facility.css' %}">
+
+</head>
+
+<body>
+
+    <div class="delete-facility-container">
+
+        <h1>Delete Facility</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ facility.name }}</strong>?
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="delete-btn">
+                Yes, Delete
+            </button>
+
+        </form>
+
+        <a href="{% url 'facility_list' %}"
+           class="cancel-btn">
+            Cancel
+        </a>
+
+    </div>
+
+</body>
+
+</html>

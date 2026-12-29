@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #222;
+}
+
+#user-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 60px;
+}
+
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.user-title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.user-table-container {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+#user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table-header {
+    background: #222;
+    color: white;
+}
+
+.user-table-header th {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.user-row td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 14px;
+}
+
+.user-row:hover {
+    background: #f8f8f8;
+}
+
+.user-row:last-child td {
+    border-bottom: none;
+}
+
+.username {
+    font-weight: 600;
+}
+
+.email {
+    color: #555;
+}
+
+.date-joined {
+    white-space: nowrap;
+}
+
+.user-actions {
+    white-space: nowrap;
+}
+
+.delete-user-btn {
+    display: inline-block;
+    background: #ffe8e8;
+    color: #d32f2f;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delete-user-btn:hover {
+    background: #ffd5d5;
+}
+
+.no-users-row td {
+    border-bottom: none;
+}
+
+.no-users {
+    text-align: center;
+    padding: 40px !important;
+    color: #777;
+    font-size: 16px;
+}
+
+@media (max-width: 900px) {
+
+    #user-page {
+        padding: 25px 15px;
+    }
+
+    .user-title {
+        font-size: 26px;
+    }
+
+    .user-table-container {
+        overflow-x: auto;
+    }
+
+    #user-table {
+        min-width: 850px;
+    }
+}

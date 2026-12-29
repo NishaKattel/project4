@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #222;
+}
+
+#facility-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 60px;
+}
+
+.facility-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.facility-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.facility-header a {
+    background: #222;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.facility-header a:hover {
+    background: #444;
+}
+
+.facility-table-container {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #222;
+    color: white;
+}
+
+th {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 15px;
+}
+
+td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 15px;
+}
+
+tbody tr:hover {
+    background: #f8f8f8;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td:nth-child(2) {
+    font-weight: 600;
+}
+
+td a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    margin-right: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td a:first-child {
+    background: #e8f1ff;
+    color: #1769aa;
+}
+
+td a:first-child:hover {
+    background: #d4e5ff;
+}
+
+td a:last-child {
+    background: #ffe8e8;
+    color: #d32f2f;
+}
+
+td a:last-child:hover {
+    background: #ffd5d5;
+}
+
+td[colspan="3"] {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+
+    #facility-page {
+        padding: 25px 15px;
+    }
+
+    .facility-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .facility-header h1 {
+        font-size: 26px;
+    }
+
+    .facility-table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}

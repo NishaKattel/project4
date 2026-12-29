@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>eSewa Payment</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge/css/esewa_payment.css' %}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            Lodge Stay
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About Us</a>
+
+            <a href="{% url 'rooms' %}">Rooms</a>
+
+            <a href="{% url 'my_bookings' %}">My Bookings</a>
+
+            <a href="{% url 'profile' %}">Profile</a>
+
+           <a href="{% url 'logout' %}">
+    Logout
+</a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="payment-section">
+
+        <div class="payment-card">
+
+            <h1>
+                eSewa Payment
+            </h1>
+
+            <p>
+                Complete your payment to confirm your booking.
+            </p>
+
+            <div class="amount">
+                Rs. {{ amount }}
+            </div>
+
+
+            <form
+                action="https://rc-epay.esewa.com.np/api/epay/main/v2/form"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="amount"
+                    value="{{ amount }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="tax_amount"
+                    value="0"
+                >
+
+                <input
+                    type="hidden"
+                    name="total_amount"
+                    value="{{ amount }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="transaction_uuid"
+                    value="{{ transaction_uuid }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="product_code"
+                    value="{{ product_code }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="product_service_charge"
+                    value="0"
+                >
+
+                <input
+                    type="hidden"
+                    name="product_delivery_charge"
+                    value="0"
+                >
+
+                <input
+                    type="hidden"
+                    name="success_url"
+                    value="http://127.0.0.1:8000/payment-success/"
+                >
+
+                <input
+                    type="hidden"
+                    name="failure_url"
+                    value="http://127.0.0.1:8000/payment-failure/"
+                >
+
+                <input
+                    type="hidden"
+                    name="signed_field_names"
+                    value="total_amount,transaction_uuid,product_code"
+                >
+
+                <input
+                    type="hidden"
+                    name="signature"
+                    value="{{ signature }}"
+                >
+
+                <button
+                    type="submit"
+                    class="esewa-button"
+                >
+                    Continue to eSewa
+                </button>
+
+            </form>
+
+
+            <a
+                href="{% url 'payment' %}"
+                class="back-button"
+            >
+                Back to Payment
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Facility</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/edit_facility.css' %}">
+
+</head>
+
+<body>
+
+    <div class="edit-facility-container">
+
+        <h1>Edit Facility</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Facility Name</label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ facility.name }}"
+                required
+            >
+
+            <label>Price</label>
+
+            <input
+                type="number"
+                name="price"
+                value="{{ facility.price }}"
+                min="0"
+                required
+            >
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a href="{% url 'facility_list' %}">
+            ← Back to Facility Management
+        </a>
+
+    </div>
+
+</body>
+
+</html>

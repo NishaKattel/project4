@@ -1,0 +1,155 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>User Management</title>
+
+<link
+    rel="stylesheet"
+    href="{% static 'lodge_admin/css/user_list.css' %}"
+>
+
+
+</head>
+
+<body>
+
+
+<div id="user-page">
+
+    <!-- Header -->
+
+    <div class="user-header">
+
+        <h1 class="user-title">
+            User Management
+        </h1>
+
+    </div>
+
+
+    <!-- User Table -->
+
+    <div
+        class="user-table-container"
+        id="user-table-container"
+    >
+
+        <table id="user-table">
+
+            <thead>
+
+                <tr class="user-table-header">
+
+                    <th class="username-heading">
+                        Username
+                    </th>
+
+                    <th class="first-name-heading">
+                        First Name
+                    </th>
+
+                    <th class="last-name-heading">
+                        Last Name
+                    </th>
+
+                    <th class="email-heading">
+                        Email
+                    </th>
+
+                    <th class="joined-heading">
+                        Date Joined
+                    </th>
+
+                    <th class="actions-heading">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr
+                    class="user-row"
+                    id="user-row-{{ user.id }}"
+                >
+
+                    <td class="username">
+                        {{ user.username }}
+                    </td>
+
+                    <td class="first-name">
+                        {{ user.first_name|default:"-" }}
+                    </td>
+
+                    <td class="last-name">
+                        {{ user.last_name|default:"-" }}
+                    </td>
+
+                    <td class="email">
+                        {{ user.email|default:"-" }}
+                    </td>
+
+                    <td class="date-joined">
+                        {{ user.date_joined|date:"M d, Y" }}
+                    </td>
+
+                    <td class="user-actions">
+
+                        <a
+                            href="{% url 'delete_user' user.id %}"
+                            class="delete-user-btn"
+                            id="delete-user-{{ user.id }}"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr class="no-users-row">
+
+                    <td
+                        colspan="6"
+                        class="no-users"
+                        id="no-users"
+                    >
+                        No users registered.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

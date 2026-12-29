@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - Lodge Stay</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge/css/signup.css' %}">
+</head>
+
+<body>
+
+    <div class="signup-box">
+
+        <h1>Create Account</h1>
+
+        <form method="POST" action="{% url 'signup' %}">
+
+            {% csrf_token %}
+
+            <label>First Name</label>
+            <input type="text"
+                   name="first_name"
+                   placeholder="Enter your first name"
+                   required>
+
+
+            <label>Last Name</label>
+            <input type="text"
+                   name="last_name"
+                   placeholder="Enter your last name"
+                   required>
+
+
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter username"
+                   required>
+
+
+            <label>Email</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+
+
+            <label>Confirm Password</label>
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm password"
+                   required>
+
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+
+            <button type="submit">
+                Sign Up
+            </button>
+
+        </form>
+
+
+        <p class="login">
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge/css/payment.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+            Lodge Stay
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'about' %}">
+                About Us
+            </a>
+
+            <a href="{% url 'rooms' %}">
+                Rooms
+            </a>
+
+            <a href="{% url 'my_bookings' %}">
+                My Bookings
+            </a>
+
+            <a href="{% url 'profile' %}">
+                Profile
+            </a>
+
+            <a href="{% url 'logout' %}">
+    Logout
+</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Payment Section -->
+
+    <section class="payment-section">
+
+        <h1>
+            Complete Your Booking
+        </h1>
+
+        <p class="payment-subtitle">
+            Review your booking and select a payment method
+        </p>
+
+
+        <!-- Booking Summary -->
+
+        <div class="booking-summary">
+
+            <h2>
+                Booking Summary
+            </h2>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Selected Room
+                </span>
+
+                <span id="roomName">
+                    Not Selected
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Room Price
+                </span>
+
+                <span id="roomPrice">
+                    Rs. 0
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Selected Facilities
+                </span>
+
+            </div>
+
+
+            <ul id="facilityList">
+
+                <li>
+                    No facilities selected
+                </li>
+
+            </ul>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Facility Price
+                </span>
+
+                <span id="facilityPrice">
+                    Rs. 0
+                </span>
+
+            </div>
+
+
+            <div class="total-row">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="totalPrice">
+                    Rs. 0
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+
+ 
+
+
+
+            <!-- eSewa -->
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="esewa"
+                >
+
+                <div>
+
+                    <strong>
+                        eSewa
+                    </strong>
+
+                    <p>
+                        Pay using eSewa
+                    </p>
+
+                </div>
+
+            </label>
+
+        </div>
+
+
+        <!-- Payment Buttons -->
+
+        <div class="payment-buttons">
+
+            <a
+                href="{% url 'home' %}"
+                class="cancel-button"
+                onclick="localStorage.removeItem('bookingData');"
+            >
+                Cancel
+            </a>
+
+
+            <button
+                type="button"
+                id="payButton"
+                class="pay-button"
+                disabled
+            >
+                Pay Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="{% static 'lodge/js/payment.js' %}"></script>
+
+</body>
+
+</html>

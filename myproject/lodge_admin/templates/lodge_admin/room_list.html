@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room Management</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/room_list.css' %}">
+</head>
+
+<body>
+
+    <div class="room-container">
+
+        <div class="page-header">
+            <h1>Room Management</h1>
+
+            <a href="{% url 'add_room' %}" class="add-room-btn">
+                + Add Room
+            </a>
+        </div>
+
+        <table class="room-table">
+
+            <thead>
+                <tr>
+                    <th>Room Type</th>
+                    <th>Price</th>
+                    <th>Total Rooms</th>
+                    <th>Available Rooms</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for room in rooms %}
+
+                <tr>
+                    <td>{{ room.room_type }}</td>
+
+                    <td>
+                        Rs. {{ room.price }}
+                    </td>
+
+                    <td>
+                        {{ room.total_rooms }}
+                    </td>
+
+                    <td>
+                        {{ room.available_rooms }}
+                    </td>
+
+                    <td class="actions">
+
+                        <a href="{% url 'edit_room' room.id %}"
+                           class="edit-btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_room' room.id %}"
+                           class="delete-btn">
+                            Delete
+                        </a>
+
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="no-rooms">
+                        No rooms added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

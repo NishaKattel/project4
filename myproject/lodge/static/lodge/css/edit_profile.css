@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+
+
+/* Navbar */
+
+nav {
+    height: 70px;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: #ccc;
+}
+
+.nav-links .active {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+
+
+/* Edit Section */
+
+.edit-section {
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.edit-section h1 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+
+/* Edit Card */
+
+.edit-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #222;
+}
+
+.form-group input[readonly] {
+    background: #f1f1f1;
+    color: #777;
+}
+
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.save-button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background: #444;
+}
+
+.cancel-button {
+    background: #ddd;
+    color: #222;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.cancel-button:hover {
+    background: #ccc;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .edit-section {
+        width: 92%;
+        margin-top: 35px;
+    }
+
+    .edit-card {
+        padding: 25px 20px;
+    }
+
+    .buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

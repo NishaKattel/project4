@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Room</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/edit_room.css' %}">
+</head>
+
+<body>
+
+    <div class="edit-room-container">
+
+        <h1>Edit Room</h1>
+
+        <form method="POST" class="room-form">
+
+            {% csrf_token %}
+
+            <label>Room Type</label>
+
+            <input
+                type="text"
+                name="room_type"
+                value="{{ room.room_type }}"
+                required
+            >
+
+
+            <label>Price</label>
+
+            <input
+                type="number"
+                name="price"
+                value="{{ room.price }}"
+                min="0"
+                required
+            >
+
+
+            <label>Total Rooms</label>
+
+            <input
+                type="number"
+                name="total_rooms"
+                value="{{ room.total_rooms }}"
+                min="1"
+                required
+            >
+
+
+            <label>Available Rooms</label>
+
+            <input
+                type="number"
+                name="available_rooms"
+                value="{{ room.available_rooms }}"
+                min="0"
+                max="{{ room.total_rooms }}"
+                required
+            >
+
+
+            <button type="submit" class="update-btn">
+                Update Room
+            </button>
+
+        </form>
+
+
+        <a href="{% url 'room_list' %}" class="back-btn">
+            ← Back to Room Management
+        </a>
+
+    </div>
+
+</body>
+</html>

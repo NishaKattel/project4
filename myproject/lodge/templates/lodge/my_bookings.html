@@ -1,0 +1,237 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge/css/my_bookings.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- Navbar -->
+
+<nav>
+
+    <div class="logo">
+        Lodge Stay
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'about' %}">
+            About Us
+        </a>
+
+        <a href="{% url 'rooms' %}">
+            Rooms
+        </a>
+
+        <a href="{% url 'my_bookings' %}"
+           class="active">
+            My Bookings
+        </a>
+
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- Booking Section -->
+
+<section class="booking-section">
+
+    <h1>
+        My Bookings
+    </h1>
+
+    <p class="subtitle">
+        Your Lodge Stay bookings
+    </p>
+
+
+    <!-- Clear Button -->
+
+    {% if bookings %}
+
+        <form method="POST"
+              action="{% url 'clear_bookings' %}"
+              onsubmit="return confirm('Are you sure you want to clear all bookings?');">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="clear-button">
+
+                Clear All Bookings
+
+            </button>
+
+        </form>
+
+    {% endif %}
+
+
+    <!-- Booking Container -->
+
+    <div class="booking-container">
+
+
+        {% for booking in bookings %}
+
+            <div class="booking-card">
+
+
+                <!-- Booking Header -->
+
+                <div class="booking-top">
+
+                    <h2>
+                        {{ booking.room.get_room_type_display }}
+                    </h2>
+
+                    <span class="status">
+                        Confirmed
+                    </span>
+
+                </div>
+
+
+                <!-- Booking Details -->
+
+                <div class="booking-details">
+
+                    <p>
+
+                        <strong>
+                            Room:
+                        </strong>
+
+                        {{ booking.room.get_room_type_display }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Facilities:
+                        </strong>
+
+                        {% if booking.facilities %}
+
+                            {{ booking.facilities }}
+
+                        {% else %}
+
+                            No facilities selected
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Total Price:
+                        </strong>
+
+                        Rs. {{ booking.total_price }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Check-in:
+                        </strong>
+
+                        {{ booking.check_in|date:"d M Y, h:i A" }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Check-out:
+                        </strong>
+
+                        {{ booking.check_out|date:"d M Y, h:i A" }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Booked On:
+                        </strong>
+
+                        {{ booking.booked_at|date:"d M Y, h:i A" }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+
+            <!-- No Booking -->
+
+            <div class="no-booking">
+
+                <h2>
+                    No Bookings Yet
+                </h2>
+
+                <p>
+                    You have not made any bookings yet.
+                </p>
+
+                <a href="{% url 'rooms' %}">
+                    Book a Room
+                </a>
+
+            </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</section>
+
+
+</body>
+
+</html>

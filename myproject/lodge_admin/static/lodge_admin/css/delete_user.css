@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #222;
+}
+
+#delete-user-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+.delete-user-box {
+    width: 450px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+
+    text-align: center;
+}
+
+.delete-user-box h1 {
+    font-size: 28px;
+
+    margin-bottom: 15px;
+}
+
+.delete-user-box > p {
+    color: #666;
+
+    font-size: 15px;
+
+    margin-bottom: 25px;
+}
+
+.user-info {
+    background: #f5f6fa;
+
+    padding: 18px;
+
+    border-radius: 6px;
+
+    text-align: left;
+
+    margin-bottom: 30px;
+}
+
+.user-info p {
+    margin-bottom: 10px;
+
+    font-size: 14px;
+}
+
+.user-info p:last-child {
+    margin-bottom: 0;
+}
+
+.delete-user-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.delete-user-actions form {
+    margin: 0;
+}
+
+.confirm-delete-btn,
+.cancel-delete-btn {
+    border: none;
+
+    text-decoration: none;
+
+    padding: 11px 20px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.confirm-delete-btn {
+    background: #d32f2f;
+
+    color: white;
+}
+
+.confirm-delete-btn:hover {
+    background: #b71c1c;
+}
+
+.cancel-delete-btn {
+    background: #e5e5e5;
+
+    color: #333;
+}
+
+.cancel-delete-btn:hover {
+    background: #d5d5d5;
+}
+
+@media (max-width: 550px) {
+
+    #delete-user-page {
+        padding: 20px;
+    }
+
+    .delete-user-box {
+        width: 100%;
+
+        padding: 30px 20px;
+    }
+
+    .delete-user-actions {
+        flex-direction: column;
+    }
+
+    .confirm-delete-btn,
+    .cancel-delete-btn {
+        width: 100%;
+    }
+}

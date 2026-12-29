@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Facility</title>
+
+    <link rel="stylesheet"
+          href="{% static 'lodge_admin/css/add_facility.css' %}">
+
+</head>
+
+<body>
+
+    <div class="add-facility-container">
+
+        <h1>Add Facility</h1>
+
+        <form method="POST" class="facility-form">
+
+            {% csrf_token %}
+
+            <label>Facility Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter facility name"
+                required
+            >
+
+            <label>Price</label>
+
+            <input
+                type="number"
+                name="price"
+                min="0"
+                placeholder="Enter facility price"
+                required
+            >
+
+            <button type="submit" class="add-btn">
+                Add Facility
+            </button>
+
+        </form>
+
+        <a href="{% url 'facility_list' %}"
+           class="back-btn">
+            ← Back to Facility Management
+        </a>
+
+    </div>
+
+</body>
+
+</html>
