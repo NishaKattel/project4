@@ -1,3 +1,4 @@
+
 let selectedRoom = null;
 let selectedRoomId = null;
 let roomPrice = 0;
@@ -125,3 +126,44 @@ bookButton.addEventListener("click", function() {
     window.location.href = "/payment/";
 
 });
+
+
+// Room Search
+
+const roomSearch = document.getElementById("roomSearch");
+const searchButton = document.getElementById("searchButton");
+const roomCards = document.querySelectorAll(".room-card");
+const noSearchResults = document.getElementById("noSearchResults");
+
+
+function searchRooms() {
+
+    const searchValue = roomSearch.value.toLowerCase().trim();
+
+    let found = false;
+
+    roomCards.forEach(function(card) {
+
+        const roomName = card.querySelector("h2").textContent.toLowerCase();
+
+        if (roomName.includes(searchValue)) {
+
+            card.style.display = "";
+            found = true;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    noSearchResults.style.display = found ? "none" : "block";
+
+}
+
+
+searchButton.addEventListener("click", searchRooms);
+
+roomSearch.addEventListener("input", searchRooms);
